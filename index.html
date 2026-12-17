@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FDFBF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="MS Advisors | M&amp;A and Corporate Advisory Services">
-<meta property="og:description" content="M&amp;A and corporate advisory for promoters. Advisors on the Kronox–Indo Borax transaction.">
+<meta property="og:description" content="M&amp;A and corporate advisory for promoters. Advisors on the Kronox and Indo Borax transaction.">
 <meta property="og:image" content="assets/deals/kronox-indoborax-announcement.jpg">
 <meta property="og:url" content="https://msadvisors.in">
 <meta name="twitter:card" content="summary_large_image">
@@ -123,7 +123,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* ============================================================
-   MS Advisors — "Deal Memo" design system
+   MS Advisors, "Deal Memo" design system
    Palette is the firm's existing one: warm paper, deep navy, ink.
    Neutrals carry a slight blue bias so they belong to the accent.
    ============================================================ */
@@ -385,7 +385,7 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
    The section is pinned while its own track scrolls past, so one continuous
    scroll steps through all five practice areas. The page never hijacks the
    wheel: the track is simply tall and the stage is sticky inside it. The
-   whole behaviour is opt-in (wide viewports, motion allowed) — everywhere
+   whole behaviour is opt-in (wide viewports, motion allowed). Everywhere
    else the bullets stay a plain click-to-switch tab list. */
 .svc { padding-block: var(--sec); }
 .svc__count {
@@ -425,8 +425,14 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
 @media (min-width: 760px) { .focus { grid-template-columns: 1fr 1fr; } }
 .focus img { border: 1px solid var(--rule-2); }
 .focus__list { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
-.focus__list li { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); font-size: .9375rem; color: var(--ink-2); }
+.focus__list li {
+  display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem;
+  padding: .8rem 0; border-bottom: 1px solid var(--rule);
+  font-size: .9375rem; color: var(--ink-2);
+}
+.focus__list b { font-weight: 500; color: var(--ink); }
 .focus__list span { font-family: var(--f-mono); font-size: .75rem; color: var(--ink-3); white-space: nowrap; }
+.focus__list small { grid-column: 1 / -1; font-size: .75rem; color: var(--ink-3); line-height: 1.45; }
 
 /* ---------- deals ---------- */
 .deal { border: 1px solid var(--rule-2); background: var(--surface); margin-top: 2rem; }
@@ -447,7 +453,11 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
 .deal__fig strong { display: block; font-family: var(--f-display); font-weight: 500; font-size: 1.25rem; letter-spacing: -.01em; color: var(--navy-ink); line-height: 1.1; }
 .deal__fig span { display: block; margin-top: .4rem; font-size: .75rem; color: var(--ink-3); line-height: 1.4; }
 .deal__prose { margin-top: 1.75rem; display: grid; gap: 1rem; }
-@media (min-width: 1100px) { .deal__prose { grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; } }
+@media (min-width: 1100px) {
+  .deal__prose { display: block; columns: 2; column-gap: 2.5rem; }
+  .deal__prose p { break-inside: avoid; margin-bottom: 1rem; }
+  .deal__prose p:last-child { margin-bottom: 0; }
+}
 .pull { margin: 1.75rem 0 0; padding-left: 1.5rem; border-left: 2px solid var(--navy); font-family: var(--f-display); font-style: italic; font-size: 1.0625rem; line-height: 1.5; color: var(--ink); }
 .pull footer { margin-top: .85rem; font: 400 .8125rem/1.4 var(--f-mono); font-style: normal; color: var(--ink-3); letter-spacing: .04em; }
 
@@ -460,11 +470,25 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
 .accolade__in { display: grid; gap: clamp(1.75rem, 4vw, 3.5rem); }
 @media (min-width: 900px) { .accolade__in { grid-template-columns: 4fr 8fr; align-items: start; } }
 .accolade .eyebrow { color: var(--on-navy-2); }
-.accolade blockquote {
-  margin: 0; font-family: var(--f-display);
-  font-size: clamp(1.1875rem, 2.1vw, 1.6rem); line-height: 1.45; max-width: 46ch;
+.accolade .bullets { margin-top: 1.5rem; border-top-color: rgba(255,255,255,.25); }
+.accolade .bullets li { border-bottom-color: rgba(255,255,255,.25); }
+.accolade .bullets__item { color: var(--on-navy-2); }
+.accolade .bullets__mark { background: rgba(255,255,255,.4); }
+.accolade .bullets__item:hover { color: var(--on-navy); }
+.accolade .bullets__item:hover .bullets__mark { background: var(--on-navy); }
+.accolade .bullets__item[aria-selected="true"] { color: var(--on-navy); }
+.accolade .bullets__item[aria-selected="true"] .bullets__mark { background: var(--on-navy); }
+.accolade__panels { display: grid; }
+.accolade__panel {
+  grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transform: translateY(6px);
+  transition: opacity .3s ease, transform .3s ease;
 }
-.accolade figcaption { margin-top: 1.5rem; font-size: .875rem; color: var(--on-navy-2); line-height: 1.5; }
+.accolade__panel[data-active] { visibility: visible; opacity: 1; transform: none; }
+.accolade blockquote { margin: 0; display: grid; gap: .9rem; max-width: 54ch; }
+.accolade blockquote p {
+  font-family: var(--f-display); font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.5;
+}
+.accolade figcaption { margin-top: 1.75rem; font-size: .875rem; color: var(--on-navy-2); line-height: 1.5; }
 .accolade figcaption b { display: block; color: var(--on-navy); font-weight: 500; font-size: 1rem; }
 
 /* ---------- approach ---------- */
@@ -626,7 +650,7 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
   <section class="wrap hero">
     <p class="eyebrow" data-reveal>Boutique M&amp;A &amp; Corporate Advisory</p>
     <h1 class="display h1" data-reveal>Institutional advisory, <em>at promoter scale.</em></h1>
-    <p class="lede hero__lede" data-reveal>We lead M&amp;A, financial structuring and growth-capital mandates end to end &mdash; from origination to close &mdash; for promoter-led businesses in pharmaceuticals, specialty fine chemicals and allied sectors.</p>
+    <p class="lede hero__lede" data-reveal>We lead M&amp;A, financial structuring and growth capital mandates from origination to close, for businesses led by their promoters in pharmaceuticals, specialty fine chemicals and allied sectors.</p>
     <div class="hero__cta" data-reveal>
       <a class="btn btn--primary" href="#transactions">See our transactions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn btn--ghost" href="#contact">Start a conversation</a>
@@ -635,7 +659,7 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
     <div class="figures" data-reveal>
       <div class="figure"><p class="figure__n num">31</p><p class="figure__l">Years of advisory and leadership experience</p></div>
       <div class="figure"><p class="figure__n num">20</p><p class="figure__l">Of those years in leadership positions</p></div>
-      <div class="figure"><p class="figure__n num">2</p><p class="figure__l">M&amp;A mandates advised since founding</p></div>
+      <div class="figure"><p class="figure__n num">3</p><p class="figure__l">M&amp;A mandates advised since founding</p></div>
     </div>
   </section>
 
@@ -644,15 +668,15 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
     <div class="spread">
       <div class="rail" data-reveal>
         <p class="eyebrow">The firm</p>
-        <h2 class="display h2">A one-stop practice for running a business well</h2>
+        <h2 class="display h2">A single practice for running a business well</h2>
         <p class="rail__note">Founded in 2025 by Mitanshu Shah, after 31 years in senior finance and leadership roles.</p>
       </div>
 
       <div class="firm">
         <div class="firm__block" data-reveal>
           <h3 class="h3">Our story</h3>
-          <p class="body measure">MS Advisors is a boutique corporate advisory firm, built as a one-stop consulting practice for running a business efficiently. Since founding, the firm has advised on two M&amp;A transactions &mdash; including the divestment of a controlling stake in a listed specialty fine chemicals company &mdash; and holds active mandates across pharmaceuticals, specialty fine chemicals, utilities and allied sectors.</p>
-          <p class="body measure" style="margin-top:1rem">We help clients achieve breakthroughs in growth and profitability, develop a performance culture, and translate their vision into a working road map &mdash; partnering and handholding rather than simply advising.</p>
+          <p class="body measure">MS Advisors is a boutique corporate advisory firm, built as a single consulting practice for running a business efficiently. Since founding, the firm has advised on three M&amp;A transactions, including the divestment of a controlling stake in a listed specialty fine chemicals company, and holds active mandates across pharmaceuticals, specialty fine chemicals, utilities and allied sectors.</p>
+          <p class="body measure" style="margin-top:1rem">We help clients achieve breakthroughs in growth and profitability, develop a performance culture, and translate their vision into a working road map, partnering and handholding rather than simply advising.</p>
         </div>
         <div class="firm__block" data-reveal>
           <h3 class="h3">Our vision</h3>
@@ -684,12 +708,12 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
 
         <div class="block" data-reveal>
           <p class="eyebrow">Past record</p>
-          <p class="small" style="margin-top:.75rem;max-width:60ch">Delivered in the founder&rsquo;s prior corporate roles rather than as MS Advisors mandates &mdash; and the experience every mandate now draws on.</p>
+          <p class="small" style="margin-top:.75rem;max-width:60ch">Delivered in the founder&rsquo;s prior corporate roles rather than as MS Advisors mandates, and the experience every mandate now draws on.</p>
           <ul class="record">
-            <li><h4>20&times; sales growth</h4><p>Part of the leadership team that spearheaded profitable sales growth of 20&times; over 18 years at a previous organisation.</p></li>
+            <li><h4>Architecting profitable growth</h4><p>Over the years, in various leadership capacities, played a pivotal role in architecting profitable revenue growth, building and scaling new business verticals alongside robust internal systems that maximised operational efficiency and performance at the bottom line.</p></li>
             <li><h4>Public market fundraising</h4><p>Raised equity through an IPO and subsequent QIP and preferential issues.</p></li>
             <li><h4>M&amp;A and JV transactions</h4><p>Led several M&amp;A, disinvestment and joint venture transactions, onshore and offshore.</p></li>
-            <li><h4>Capital allocation strategy</h4><p>Planned and executed a capital allocation strategy that generated an industry-beating CAGR.</p></li>
+            <li><h4>Capital allocation strategy</h4><p>Planned and executed a capital allocation strategy that generated a CAGR ahead of its industry.</p></li>
             <li><h4>Institutional relationships</h4><p>Built relationships across MNC and private banks, PE funds and AMCs, and secured stock coverage from marquee funds and broking houses.</p></li>
             <li><h4>Risk and treasury systems</h4><p>Built risk management matrices including the insurance portfolio, and implemented FX tools so global treasury ran as a profit centre.</p></li>
           </ul>
@@ -710,18 +734,42 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
         <p class="svc__count" aria-hidden="true"><span id="svc-index" class="num">01</span> / <span class="num">05</span></p>
         <div class="svc__bar" aria-hidden="true"><span id="svc-bar"></span></div>
         <ul class="bullets" role="tablist" aria-label="Practice areas">
-          <li><button class="bullets__item" id="tab-finance" role="tab" aria-selected="true" aria-controls="panel-finance" tabindex="0" data-svc="finance" type="button"><span class="bullets__mark"></span>Transformation &amp; Business Finance</button></li>
-          <li><button class="bullets__item" id="tab-structuring" role="tab" aria-selected="false" aria-controls="panel-structuring" tabindex="-1" data-svc="structuring" type="button"><span class="bullets__mark"></span>Financial Structuring &amp; M&amp;A</button></li>
-          <li><button class="bullets__item" id="tab-ir" role="tab" aria-selected="false" aria-controls="panel-ir" tabindex="-1" data-svc="ir" type="button"><span class="bullets__mark"></span>Investor Relations</button></li>
+          <li><button class="bullets__item" id="tab-structuring" role="tab" aria-selected="true" aria-controls="panel-structuring" tabindex="0" data-svc="structuring" type="button"><span class="bullets__mark"></span>Financial Structuring &amp; M&amp;A</button></li>
           <li><button class="bullets__item" id="tab-partnering" role="tab" aria-selected="false" aria-controls="panel-partnering" tabindex="-1" data-svc="partnering" type="button"><span class="bullets__mark"></span>Strategic Partnering</button></li>
+          <li><button class="bullets__item" id="tab-finance" role="tab" aria-selected="false" aria-controls="panel-finance" tabindex="-1" data-svc="finance" type="button"><span class="bullets__mark"></span>Transformation &amp; Business Finance</button></li>
           <li><button class="bullets__item" id="tab-treasury" role="tab" aria-selected="false" aria-controls="panel-treasury" tabindex="-1" data-svc="treasury" type="button"><span class="bullets__mark"></span>Treasury &amp; Growth Capital</button></li>
+          <li><button class="bullets__item" id="tab-ir" role="tab" aria-selected="false" aria-controls="panel-ir" tabindex="-1" data-svc="ir" type="button"><span class="bullets__mark"></span>Investor Relations</button></li>
         </ul>
       </div>
 
       <div class="svc__panels" data-reveal>
-        <div class="svc__panel" id="panel-finance" role="tabpanel" aria-labelledby="tab-finance" tabindex="0" data-active>
+        <div class="svc__panel" id="panel-structuring" role="tabpanel" aria-labelledby="tab-structuring" tabindex="0" data-active>
+          <h3 class="display h3">Financial Structuring &amp; M&amp;A</h3>
+          <p class="body">We advise promoters and boards through the capital and ownership decisions that define a company&rsquo;s next stage: listing, acquisition, expansion financing. Each mandate is led from structuring through negotiation to close.</p>
+          <ul class="svc__list">
+            <li><b>M&amp;A &amp; Strategic Transaction Advisory</b><span>Execution from origination to close on both the buy side and the sell side, encompassing deal structuring, valuation, financial, commercial and legal due diligence, regulatory compliance, and negotiations for transactions at home and across borders.</span></li>
+            <li><b>Business Restructuring &amp; Value Creation</b><span>Organisational turnarounds, succession transitions and capital allocation strategies, aligning operational execution with shareholder value over the long term, across family businesses and listed companies.</span></li>
+            <li><b>IPO / QIP Advisory</b><span>Identifying bankers and counsel, document creation, listing, and advisory before an IPO.</span></li>
+            <li><b>Syndication</b><span>Growth, expansion and acquisition finance through banks and NBFCs, fund based and otherwise.</span></li>
+            <li><b>Strategic Advisory</b><span>Change management, business model assessment, SWOT analysis and capacity building.</span></li>
+            <li><b>Overseas Structuring</b><span>Overseas holding and operating structures, offshore entity creation and accounting.</span></li>
+          </ul>
+        </div>
+        <div class="svc__panel" id="panel-partnering" role="tabpanel" aria-labelledby="tab-partnering" tabindex="0">
+          <h3 class="display h3">Strategic Partnering with Promoters</h3>
+          <p class="body">For promoters who need a senior finance partner without hiring one permanently, we operate as a virtual CFO&rsquo;s office, handholding through projects, transactions and compliance so the founder stays focused on the business.</p>
+          <ul class="svc__list">
+            <li><b>Virtual CFO</b><span>Running the CFO&rsquo;s office as an extension of the promoter&rsquo;s team.</span></li>
+            <li><b>Project Handholding</b><span>Project management support for greenfield and brownfield projects.</span></li>
+            <li><b>International Foray</b><span>Support in India and overseas for expansion and acquisitions.</span></li>
+            <li><b>Strategic Sourcing</b><span>Sourcing and negotiation platforms for key supplier relationships.</span></li>
+            <li><b>ESG &amp; Social Impact</b><span>ESG strategy and execution, and social impact advisory.</span></li>
+            <li><b>Tax &amp; Legal Support</b><span>Direct and indirect tax strategy and compliance, and critical legal issues.</span></li>
+          </ul>
+        </div>
+        <div class="svc__panel" id="panel-finance" role="tabpanel" aria-labelledby="tab-finance" tabindex="0">
           <h3 class="display h3">Transformation &amp; Business Finance</h3>
-          <p class="body">We help promoters build a finance function that lowers cost, brings agility, and instils the discipline of deciding on reliable data. The focus is impactful dashboards, automation and transformational cost reduction &mdash; not incremental fixes.</p>
+          <p class="body">We help promoters build a finance function that lowers cost, brings agility, and instils the discipline of deciding on reliable data. The focus is impactful dashboards, automation and transformational cost reduction, not incremental fixes.</p>
           <ul class="svc__list">
             <li><b>Cash Flow Strategy</b><span>Cash flow management built around the realities of the business.</span></li>
             <li><b>Risk Management</b><span>Identifying and managing financial risk before it becomes a crisis.</span></li>
@@ -730,15 +778,14 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
             <li><b>AOP Design</b><span>Design and implementation of the annual operating plan system.</span></li>
           </ul>
         </div>
-        <div class="svc__panel" id="panel-structuring" role="tabpanel" aria-labelledby="tab-structuring" tabindex="0">
-          <h3 class="display h3">Financial Structuring &amp; M&amp;A</h3>
-          <p class="body">We advise promoters and boards through the capital and ownership decisions that define a company&rsquo;s next stage &mdash; listing, acquisition, expansion financing. Each mandate is led end to end, from structuring through negotiation to close.</p>
+        <div class="svc__panel" id="panel-treasury" role="tabpanel" aria-labelledby="tab-treasury" tabindex="0">
+          <h3 class="display h3">Treasury Management &amp; Growth Capital</h3>
+          <p class="body">We support promoters and family offices in managing capital and risk with the same discipline applied to operating decisions, spanning wealth management, hedging and debt syndication.</p>
           <ul class="svc__list">
-            <li><b>IPO / QIP Advisory</b><span>Identifying bankers and counsel, document creation, listing and pre-IPO advisory.</span></li>
-            <li><b>M&amp;A Advisory</b><span>Valuation, financial and legal due diligence, and negotiations, onshore and offshore.</span></li>
-            <li><b>Syndication</b><span>Growth, expansion and acquisition finance through banks and NBFCs, fund and non-fund based.</span></li>
-            <li><b>Strategic Advisory</b><span>Change management, business model assessment, SWOT analysis and capacity building.</span></li>
-            <li><b>Cross-Border Set-Up</b><span>Overseas holding and operating structures, offshore entity creation and accounting.</span></li>
+            <li><b>Family Office</b><span>Setting up a family office, and wealth management.</span></li>
+            <li><b>Hedging Strategy</b><span>Hedging against interest rate and exchange rate movements.</span></li>
+            <li><b>Debt Syndication</b><span>Debt syndication from banks and NBFCs.</span></li>
+            <li><b>Risk Mitigation</b><span>Identification, assessment and mitigation of financial risk.</span></li>
           </ul>
         </div>
         <div class="svc__panel" id="panel-ir" role="tabpanel" aria-labelledby="tab-ir" tabindex="0">
@@ -753,28 +800,6 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
             <li><b>Research Coverage</b><span>Securing coverage from analysts and broking houses.</span></li>
           </ul>
         </div>
-        <div class="svc__panel" id="panel-partnering" role="tabpanel" aria-labelledby="tab-partnering" tabindex="0">
-          <h3 class="display h3">Strategic Partnering with Promoters</h3>
-          <p class="body">For promoters who need a senior finance partner without a full-time hire, we operate as a virtual CFO&rsquo;s office &mdash; handholding through projects, transactions and compliance so the founder stays focused on the business.</p>
-          <ul class="svc__list">
-            <li><b>Virtual CFO</b><span>Running the CFO&rsquo;s office as an extension of the promoter&rsquo;s team.</span></li>
-            <li><b>Project Handholding</b><span>Project management support for greenfield and brownfield projects.</span></li>
-            <li><b>International Foray</b><span>Front-end and back-end support for overseas expansion and acquisitions.</span></li>
-            <li><b>Strategic Sourcing</b><span>Sourcing and negotiation platforms for key supplier relationships.</span></li>
-            <li><b>ESG &amp; Social Impact</b><span>ESG strategy and execution, and social impact advisory.</span></li>
-            <li><b>Tax &amp; Legal Support</b><span>Direct and indirect tax strategy and compliance, and critical legal issues.</span></li>
-          </ul>
-        </div>
-        <div class="svc__panel" id="panel-treasury" role="tabpanel" aria-labelledby="tab-treasury" tabindex="0">
-          <h3 class="display h3">Treasury Management &amp; Growth Capital</h3>
-          <p class="body">We support promoters and family offices in managing capital and risk with the same discipline applied to operating decisions &mdash; spanning wealth management, hedging and debt syndication.</p>
-          <ul class="svc__list">
-            <li><b>Family Office</b><span>Family office set-up and wealth management.</span></li>
-            <li><b>Hedging Strategy</b><span>Hedging against interest rate and exchange rate movements.</span></li>
-            <li><b>Debt Syndication</b><span>Debt syndication from banks and NBFCs.</span></li>
-            <li><b>Risk Mitigation</b><span>Identification, assessment and mitigation of financial risk.</span></li>
-          </ul>
-        </div>
         </div>
         </div>
       </div>
@@ -787,7 +812,7 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
     <div class="band__over">
       <div class="wrap">
         <p class="eyebrow">Where we work</p>
-        <p>Promoter-led businesses, at the point where ownership, capital and control are decided.</p>
+        <p>Businesses led by their promoters, at the point where ownership, capital and control are decided.</p>
       </div>
     </div>
   </div>
@@ -804,13 +829,14 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
       <div>
         <div class="focus" data-reveal>
           <div>
-            <h3 class="display h3">Manufacturing businesses, promoter-owned</h3>
-            <p class="body" style="margin-top:1rem">Our mandates sit with founder-owned manufacturers: businesses built over decades, where a transaction decides not only price but who stewards the institution next. That is where the firm&rsquo;s experience is deepest.</p>
+            <h3 class="display h3">Manufacturing businesses, owned by their promoters</h3>
+            <p class="body" style="margin-top:1rem">Our mandates sit with manufacturers still owned by their founders: businesses built over decades, where a transaction decides not only price but who stewards the institution next. That is where the firm&rsquo;s experience is deepest.</p>
             <ul class="focus__list">
-              <li>Sell-side M&amp;A <span>2 closed</span></li>
-              <li>Change of control, listed <span>1 closed</span></li>
-              <li>IPO / QIP advisory <span>Practice area</span></li>
-              <li>Debt syndication &amp; growth capital <span>Practice area</span></li>
+              <li><b>Sell side M&amp;A</b><span>2 closed</span></li>
+              <li><b>Change of control, listed</b><span>1 closed</span></li>
+              <li><b>Board advisory</b><span>7 companies</span></li>
+              <li><b>Debt syndication &amp; growth capital</b><span>2 mandates</span><small>Elec Steel &middot; Yash Highvoltage</small></li>
+              <li><b>Independent director</b><span>2 boards</span><small>Krishna Defense &amp; Allied Industries (listed) &middot; PR Eco Energy (listing in progress)</small></li>
             </ul>
           </div>
           <img src="assets/img/manufacturing.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A manufacturing line of the kind operated by the firm's specialty chemicals and pharmaceutical clients">
@@ -822,7 +848,7 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
               <img src="assets/deals/kronox-indoborax-announcement.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deal announcement: MS Advisors advised the promoters of Kronox Lab Sciences Limited on the divestment of a 64.26% controlling stake to Indo Borax &amp; Chemicals Limited">
             </div>
             <div class="deal__headtext">
-              <p class="eyebrow">Change of control &mdash; listed to listed</p>
+              <p class="eyebrow">Change of control, listed to listed</p>
               <h3 class="display h2" style="margin-top:.75rem">Kronox Lab Sciences <span style="color:var(--ink-3);font-weight:400">/</span> Indo Borax &amp; Chemicals</h3>
               <p class="body" style="margin-top:1.25rem;font-weight:500;color:var(--ink)">MS Advisors, with CNK &amp; Associates LLP, acted as exclusive Strategic and M&amp;A Advisors to the promoters of Kronox Lab Sciences Limited.</p>
               <p class="small num" style="margin-top:.6rem;font-family:var(--f-mono)">NSE: KRONOX &middot; BSE: 544187 &nbsp;&rarr;&nbsp; NSE: INDOBORAX &middot; BSE: 524342</p>
@@ -837,7 +863,7 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
             </div>
             <div class="deal__prose">
               <p class="body">Kronox Lab Sciences was built from 2008 by Mr Ketan Ramani, Mr Pritesh Ramani and Mr Jogindersingh Jaswal into a specialty fine chemicals manufacturer serving pharmaceutical, nutraceutical and biotech customers, and listed on NSE and BSE in 2024. Its promoters have divested a 64.26% controlling stake to Indo Borax &amp; Chemicals Limited, triggering a mandatory open offer to public shareholders under the SEBI (SAST) Regulations.</p>
-              <p class="body">MS Advisors led the mandate through a six-month process alongside CNK &amp; Associates LLP, Sterling Associates as legal counsel, and the acquirer&rsquo;s advisers &mdash; Sidwim, Deloitte and Cyril Amarchand Mangaldas. The promoters retain a 9.95% stake and will support a structured transition, passing the business to a well-capitalised listed group with complementary operations positioned to fund its next phase of growth.</p>
+              <p class="body">MS Advisors led the mandate over six months alongside CNK &amp; Associates LLP, Sterling Associates as legal counsel, and the acquirer&rsquo;s advisers: Sidwim, Deloitte and Cyril Amarchand Mangaldas. The promoters retain a 9.95% stake and will support a structured transition, passing the business to a listed group with complementary operations and the capital to fund its next phase of growth.</p>
             </div>
             <blockquote class="pull">
               &ldquo;When founders of that calibre transition control, price is only one variable. Stewardship of the institution is the other, and it is the harder one to underwrite.&rdquo;
@@ -846,16 +872,45 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
           </div>
         </article>
 
+        <article class="deal" id="axiom" data-reveal>
+          <div class="deal__head">
+            <div class="deal__headtext" style="grid-column:1 / -1">
+              <p class="eyebrow">Sell side, asset divestment</p>
+              <h3 class="display h2" style="margin-top:.75rem">Axiom Chemicals <span style="color:var(--ink-3);font-weight:400">/</span> Kronox Lab Sciences</h3>
+              <p class="body" style="margin-top:1.25rem;font-weight:500;color:var(--ink)">MS Advisors advised Axiom Chemicals Private Limited on the divestment of its API and specialty chemicals manufacturing undertaking at Dahej SEZ, Bharuch, Gujarat, to Kronox Lab Sciences Limited, backed by Indo Borax &amp; Chemicals Limited.</p>
+              <p class="small num" style="margin-top:.6rem;font-family:var(--f-mono)">Acquirer &middot; NSE: KRONOX &middot; BSE: 544187</p>
+            </div>
+          </div>
+          <div class="deal__body">
+            <div class="deal__figs">
+              <div class="deal__fig"><strong class="num">~5,000</strong><span>Sq. mt. of owned land, Dahej SEZ</span></div>
+              <div class="deal__fig"><strong class="num">~4,000+</strong><span>Sq. mt. constructed, plant, admin block and ETP</span></div>
+              <div class="deal__fig"><strong class="num">40</strong><span>Permitted API product categories</span></div>
+              <div class="deal__fig"><strong class="num">24 to 30</strong><span>Months of development lead time removed</span></div>
+            </div>
+            <div class="deal__prose">
+              <p class="body">The mandate was run as a structured, confidential process on the sell side. Rather than testing the widest possible buyer universe, we curated a shortlist for whom the asset solved an immediate operational problem, and positioned it against current replacement cost at a time when construction, equipment and execution costs have escalated materially.</p>
+              <p class="body">The plant is fully constructed and regulatory ready, on roughly 5,000 sq. mt. of owned land in Dahej SEZ, with over 4,000 sq. mt. of constructed area across the plant building, administrative block and ETP. It carries API production capability across 40 permitted product categories spanning genitourinary, antiretroviral, cardiovascular and steroid segments, with a niche portfolio in lithium salts, bromide salts and organic bromides.</p>
+              <p class="body">For Kronox Lab Sciences, the acquisition adds an API and specialty chemicals platform ready for commissioning inside the Dahej chemical cluster, with approvals, utilities and equipment already in place, eliminating greenfield execution risk and 24 to 30 months of development and approval lead time. It is a logical extension of the inorganic specialty chemicals franchise, now with the balance sheet depth of Indo Borax &amp; Chemicals Limited behind it.</p>
+              <p class="body">For Axiom Chemicals, the transaction delivers a clean exit at full value from an industrial undertaking outside its core, releasing capital and retiring secured debt.</p>
+            </div>
+            <blockquote class="pull">
+              &ldquo;Asset transactions of this nature are decided on diligence quality and structuring discipline, not on marketing reach. Getting title, charge satisfaction, transferability of approvals and the transfer construct right is what converts interest into a signed document.&rdquo;
+              <footer>Mitanshu Shah &middot; Founder &amp; CEO</footer>
+            </blockquote>
+          </div>
+        </article>
+
         <article class="deal deal--split" data-reveal>
           <div class="deal__body">
             <div>
-              <p class="eyebrow">Sell-side M&amp;A</p>
+              <p class="eyebrow">Sell side M&amp;A</p>
               <h3 class="display h2" style="margin-top:.75rem">Maksons Fine Chem Pvt Ltd</h3>
               <p class="small" style="margin-top:1rem">Ankleshwar, Gujarat &middot; First mandate closed under the MS Advisors banner</p>
             </div>
             <div>
-              <p class="body" style="font-weight:500;color:var(--ink)">MS Advisors acted as exclusive sell-side advisor, leading the mandate end to end from origination to closure.</p>
-              <p class="body" style="margin-top:1rem">We advised the promoters of Maksons Fine Chem Pvt Ltd on its acquisition by a large India-based, PE-backed API platform with established interests in specialty fine chemicals and pharmaceuticals. It set the process discipline the firm now applies to every promoter mandate.</p>
+              <p class="body" style="font-weight:500;color:var(--ink)">MS Advisors acted as exclusive advisor to the sellers, leading the mandate from origination to closure.</p>
+              <p class="body" style="margin-top:1rem">We advised the promoters of Maksons Fine Chem Pvt Ltd on its acquisition by a large API platform in India, backed by private equity, with established interests in specialty fine chemicals and pharmaceuticals. It set the process discipline the firm now applies to every promoter mandate.</p>
             </div>
           </div>
         </article>
@@ -863,18 +918,56 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
       </div>
     </div>
 
-    <figure class="accolade" data-reveal>
+    <section class="accolade" aria-labelledby="accolades-heading" data-reveal>
       <div class="wrap accolade__in">
-        <div>
-          <p class="eyebrow">Accolades</p>
-          <figcaption>
-            <b>Kumar Makadia</b>
-            Managing Director,<br>Maksons Fine Chem Pvt Ltd
-          </figcaption>
+        <div class="accolade__rail">
+          <p class="eyebrow" id="accolades-heading">Accolades</p>
+          <ul class="bullets" role="tablist" aria-label="Accolades">
+            <li><button class="bullets__item" id="acc-tab-kronox" role="tab" aria-selected="true" aria-controls="acc-panel-kronox" tabindex="0" type="button"><span class="bullets__mark"></span>Kronox Lab Sciences</button></li>
+            <li><button class="bullets__item" id="acc-tab-axiom" role="tab" aria-selected="false" aria-controls="acc-panel-axiom" tabindex="-1" type="button"><span class="bullets__mark"></span>Axiom Chemicals</button></li>
+            <li><button class="bullets__item" id="acc-tab-maksons" role="tab" aria-selected="false" aria-controls="acc-panel-maksons" tabindex="-1" type="button"><span class="bullets__mark"></span>Maksons Fine Chem</button></li>
+          </ul>
         </div>
-        <blockquote>&ldquo;What stood out most was the speed and ease with which the entire process was navigated. A transaction of this nature, with its inherent complexities, was concluded in record time&hellip; His ability to deeply align with our perspective &mdash; understanding our priorities, our sensitivities, and our expectations &mdash; while simultaneously driving the transaction forward with clarity and conviction, was remarkable&hellip; We would not hesitate to recommend them, without reservation, to any promoter considering a transaction of significance.&rdquo;</blockquote>
+
+        <div class="accolade__panels">
+          <figure class="accolade__panel" id="acc-panel-kronox" role="tabpanel" aria-labelledby="acc-tab-kronox" tabindex="0" data-active>
+            <blockquote>
+              <p>&ldquo;Every transaction has a moment when it could go either way. Ours had several.</p>
+              <p>The sale of Kronox to Indo Borax was never a straight road. There were differences on valuation to bridge, diligence questions that demanded precise answers, structural and regulatory points that threatened to stall momentum, and negotiations that tested everyone&rsquo;s patience. At more than one stage, walking away would have been the easier path. We did not walk away, and the reason is you.</p>
+              <p>Your advice was clear when the situation was not. Your intervention came at exactly the moments that mattered. And your three decades of experience in strategic finance, M&amp;A and boardroom decision-making turned obstacles into agenda items and agenda items into closure.</p>
+              <p>MS Advisors was the difference between a deal on paper and a deal done.&rdquo;</p>
+            </blockquote>
+            <figcaption>
+              <b>Jogindersingh Jaswal, Ketan Ramani and Pritesh Ramani</b>
+              Promoters, Kronox Lab Sciences Limited
+            </figcaption>
+          </figure>
+
+          <figure class="accolade__panel" id="acc-panel-axiom" role="tabpanel" aria-labelledby="acc-tab-axiom" tabindex="0">
+            <blockquote>
+              <p>&ldquo;Selling a business you have built is never only a financial decision. It is a decision about people, plant, relationships and legacy. We needed an advisor who understood all of it, and we found one in you.</p>
+              <p>The divestment of our API and specialty chemicals undertaking at Dahej SEZ was not a simple transaction. It involved a carve-out of an operating unit, careful alignment between buyer and seller, a demanding diligence process, and a timeline that left little room for drift. Several times the discussions could have stalled. They did not, because of how you ran the process.</p>
+              <p>Such a divestment called for judgement, patience and experience in equal measure. Mitanshu Shah and MS Advisors supplied all three, and took us from first conversation to a binding MoU.&rdquo;</p>
+            </blockquote>
+            <figcaption>
+              <b>Amit Parikh</b>
+              Director, Axiom Chemicals Private Limited
+            </figcaption>
+          </figure>
+
+          <figure class="accolade__panel" id="acc-panel-maksons" role="tabpanel" aria-labelledby="acc-tab-maksons" tabindex="0">
+            <blockquote>
+              <p>&ldquo;What stood out most was the speed and ease with which the entire process was navigated. A transaction of this nature, with its inherent complexities, was concluded in record time&hellip;</p>
+              <p>His ability to deeply align with our perspective, understanding our priorities, our sensitivities, and our expectations, while simultaneously driving the transaction forward with clarity and conviction, was remarkable&hellip; We would not hesitate to recommend them, without reservation, to any promoter considering a transaction of significance.&rdquo;</p>
+            </blockquote>
+            <figcaption>
+              <b>Kumar Makadia</b>
+              Managing Director, Maksons Fine Chem Pvt Ltd
+            </figcaption>
+          </figure>
+        </div>
       </div>
-    </figure>
+    </section>
   </section>
 
   <!-- ===== 4. Approach ===== -->
@@ -883,12 +976,12 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
       <div class="rail" data-reveal>
         <p class="eyebrow">How we work</p>
         <h2 class="display h2">What a mandate with us looks like</h2>
-        <p class="rail__note">We partner and handhold rather than simply advise &mdash; four commitments that hold on every engagement.</p>
+        <p class="rail__note">We partner and handhold rather than simply advise. Four commitments hold on every engagement.</p>
       </div>
       <ul class="approach" data-reveal>
         <li>
           <span class="approach__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span>
-          <h3>Hands-on partnership</h3>
+          <h3>Working alongside you</h3>
           <p>We roll up our sleeves and work alongside your team, from the first structuring note to the closing table.</p>
         </li>
         <li>
@@ -933,15 +1026,20 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
           </li>
           <li>
             <span class="clients__mark"></span>
+            <b>Axiom Chemicals Private Limited</b>
+            <span class="clients__role">Divestment &middot; API &amp; specialty chemicals undertaking</span>
+          </li>
+          <li>
+            <span class="clients__mark"></span>
             <b>Maksons Fine Chem Pvt Ltd</b>
-            <span class="clients__role">Promoters &middot; sell-side M&amp;A</span>
+            <span class="clients__role">Promoters &middot; sell side M&amp;A</span>
           </li>
         </ul>
         <div class="alongside" data-reveal>
           <p class="eyebrow">Worked alongside</p>
           <ul>
-            <li>CNK &amp; Associates LLP &mdash; co-advisor</li>
-            <li>Sterling Associates &mdash; legal counsel</li>
+            <li>CNK &amp; Associates LLP, joint advisor</li>
+            <li>Sterling Associates, legal counsel</li>
           </ul>
         </div>
       </div>
@@ -954,7 +1052,7 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
       <div class="rail" data-reveal style="position:static">
         <p class="eyebrow">Enquiries</p>
         <h2 class="display h2">Considering a transaction?</h2>
-        <p class="contact__lede">If you are a promoter weighing a buy-side or sell-side transaction in pharmaceuticals, specialty fine chemicals, utilities or an allied sector, talk to us before you talk to a banker.</p>
+        <p class="contact__lede">If you are a promoter weighing a purchase or a sale in pharmaceuticals, specialty fine chemicals, utilities or an allied sector, talk to us before you talk to a banker.</p>
         <p style="margin-top:2rem">
           <a class="btn btn--onnavy" href="mailto:mitanshu@msadvisors.in?subject=Transaction%20enquiry">Email the founder directly <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </p>
@@ -997,7 +1095,7 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
       </nav>
     </div>
     <div class="foot__legal">
-      <p>&copy; 2026 MS Advisors. All rights reserved.</p>
+      <p>&copy; <span id="copyright-year">2026</span> MS Advisors. All rights reserved.</p>
       <p>Nothing on this site constitutes an offer, solicitation or recommendation in respect of any security. Transaction details are published with client consent.</p>
     </div>
   </div>
@@ -1042,7 +1140,7 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
   }
 
   /* ---- practice-area bullets (WAI-ARIA tabs pattern) ---- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.bullets__item[role="tab"]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#services .bullets__item[role="tab"]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.svc__panel'));
   var svcIndex = document.getElementById('svc-index');
   var track = document.getElementById('svc-track');
@@ -1109,6 +1207,42 @@ a.tombstone:hover .tombstone__more svg { transform: translateX(3px); }
       tabs[next].focus();
     });
   });
+
+  /* ---- copyright year: the markup carries a correct year on its own,
+         this only keeps it from going stale ---- */
+  var yearEl = document.getElementById('copyright-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---- accolade tabs (same pattern, no scroll pinning) ---- */
+  (function () {
+    var accTabs = Array.prototype.slice.call(document.querySelectorAll('.accolade .bullets__item[role="tab"]'));
+    var accPanels = Array.prototype.slice.call(document.querySelectorAll('.accolade__panel'));
+    if (!accTabs.length) return;
+    function pick(i) {
+      accTabs.forEach(function (t, n) {
+        t.setAttribute('aria-selected', String(n === i));
+        t.setAttribute('tabindex', n === i ? '0' : '-1');
+      });
+      accPanels.forEach(function (pn, n) {
+        if (n === i) pn.setAttribute('data-active', '');
+        else pn.removeAttribute('data-active');
+      });
+    }
+    accTabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { pick(i); });
+      tab.addEventListener('keydown', function (e) {
+        var step = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 };
+        var next = null;
+        if (e.key in step) next = (i + step[e.key] + accTabs.length) % accTabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = accTabs.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        pick(next);
+        accTabs[next].focus();
+      });
+    });
+  })();
 
   /* ---- current section in nav ---- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
